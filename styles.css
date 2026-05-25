@@ -1,27 +1,29 @@
 /* ========================================
-   星铂再生资源 - 企业官网样式表 v3.0
-   Logo配色：深蓝#1e3a6b + 绿色#2d8c4a
+   星铂再生资源 - 企业官网样式表 v4.0
+   设计方向：专业工业风，去AI模板化
+   配色：深蓝#1a365d + 墨绿#2d6a4f + 暖金#b8860b
    ======================================== */
 
-/* CSS变量 - 根据Logo配色 */
+/* CSS变量 */
 :root {
-    --primary-color: #1e3a6b;
-    --primary-dark: #142850;
-    --primary-light: #2d5a9e;
-    --secondary-color: #2d8c4a;
-    --secondary-light: #3da85c;
-    --accent-color: #d4a84b;
-    --accent-light: #e5c06a;
-    --text-dark: #1f2937;
-    --text-gray: #4b5563;
-    --text-light: #9ca3af;
-    --bg-light: #f5f7fa;
+    --primary-color: #1a365d;
+    --primary-dark: #0f2440;
+    --primary-light: #2a5080;
+    --secondary-color: #2d6a4f;
+    --secondary-light: #3d8a67;
+    --accent-color: #b8860b;
+    --text-dark: #1a1a1a;
+    --text-gray: #4a4a4a;
+    --text-light: #7a7a7a;
+    --bg-light: #f8f9fa;
     --bg-white: #ffffff;
-    --border-color: #e5e7eb;
-    --success-color: #2d8c4a;
-    --shadow: 0 2px 10px rgba(0,0,0,0.08);
-    --shadow-hover: 0 8px 25px rgba(0,0,0,0.12);
-    --transition: all 0.3s ease;
+    --bg-warm: #fafaf8;
+    --border-color: #e0e0e0;
+    --success-color: #2d6a4f;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-hover: 0 4px 16px rgba(0,0,0,0.10);
+    --transition: all 0.25s ease;
     --container-width: 1200px;
 }
 
@@ -39,9 +41,10 @@ html {
 body {
     font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--text-dark);
-    background: #ffffff;
+    background: var(--bg-white);
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -75,7 +78,7 @@ svg {
 .container {
     max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
 }
 
 /* 按钮样式 */
@@ -85,13 +88,14 @@ svg {
     justify-content: center;
     gap: 8px;
     padding: 14px 36px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 500;
     text-align: center;
     border: none;
     cursor: pointer;
     transition: var(--transition);
-    border-radius: 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
 }
 
 .btn svg {
@@ -100,24 +104,22 @@ svg {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    background: var(--primary-color);
     color: #fff;
-    box-shadow: 0 4px 15px rgba(30, 58, 107, 0.3);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(30, 58, 107, 0.4);
+    background: var(--primary-dark);
 }
 
 .btn-outline {
     background: transparent;
     color: #fff;
-    border: 2px solid rgba(255,255,255,0.6);
+    border: 1.5px solid rgba(255,255,255,0.7);
 }
 
 .btn-outline:hover {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.12);
     border-color: #fff;
 }
 
@@ -131,35 +133,32 @@ svg {
 }
 
 .section-header {
-    text-align: left;
-    margin-bottom: 40px;
+    text-align: center;
+    margin-bottom: 48px;
 }
 
 .section-title {
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 700;
     color: var(--text-dark);
     margin-bottom: 12px;
-    position: relative;
     display: inline-block;
+    position: relative;
 }
 
 .section-title::after {
     content: '';
-    position: absolute;
-    bottom: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 50px;
+    display: block;
+    width: 40px;
     height: 3px;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-    border-radius: 2px;
+    background: var(--accent-color);
+    margin: 14px auto 0;
 }
 
 .section-subtitle {
-    font-size: 16px;
-    color: var(--text-gray);
-    margin-top: 24px;
+    font-size: 15px;
+    color: var(--text-light);
+    margin-top: 16px;
 }
 
 /* ========================================
@@ -170,8 +169,9 @@ svg {
     top: 0;
     left: 0;
     right: 0;
-    background: rgba(255,255,255,0.98);
-    box-shadow: var(--shadow);
+    background: rgba(255,255,255,0.97);
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--border-color);
     z-index: 1000;
     transition: var(--transition);
 }
@@ -207,7 +207,7 @@ svg {
 }
 
 .logo-sub {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text-light);
     line-height: 1.2;
     font-weight: 400;
@@ -215,11 +215,11 @@ svg {
 
 .nav {
     display: flex;
-    gap: 36px;
+    gap: 32px;
 }
 
 .nav-link {
-    font-size: 18px;
+    font-size: 16px;
     color: var(--text-dark);
     padding: 8px 0;
     position: relative;
@@ -264,7 +264,7 @@ svg {
     width: 24px;
     height: 2px;
     background: var(--text-dark);
-    border-radius: 2px;
+    border-radius: 1px;
     transition: var(--transition);
 }
 
@@ -281,7 +281,7 @@ svg {
 }
 
 /* ========================================
-   Banner区 - 背景图+蓝色遮罩+斜切产品区
+   Banner区 - 全屏背景+深色遮罩
    ======================================== */
 .banner {
     position: relative;
@@ -306,17 +306,16 @@ svg {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.85);
 }
 
-/* 蓝色半透明遮罩 */
+/* 深色遮罩 - 纯色代替渐变 */
 .banner-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(14, 30, 60, 0.88) 0%, rgba(30, 58, 107, 0.82) 45%, rgba(45, 90, 158, 0.65) 100%);
+    background: rgba(15, 36, 64, 0.82);
     z-index: 1;
 }
 
@@ -347,37 +346,32 @@ svg {
 .banner-badge {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 32px;
-    background: rgba(45, 140, 74, 0.25);
-    border: 1.5px solid rgba(61, 168, 92, 0.7);
-    border-radius: 24px;
-    font-size: 18px;
-    font-weight: 700;
-    color: #5ddc9a;
-    margin-bottom: 34px;
-    animation: fadeInUp 0.8s ease;
-    align-self: center;
+    gap: 10px;
+    padding: 12px 28px;
+    background: rgba(45, 106, 79, 0.3);
+    border: 1px solid rgba(61, 138, 103, 0.5);
+    border-radius: 2px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #8dd4b0;
+    margin-bottom: 32px;
     letter-spacing: 1px;
-    box-shadow: 0 0 20px rgba(45, 140, 74, 0.3);
 }
 
 .banner-title {
-    font-size: 50px;
+    font-size: 48px;
     font-weight: 700;
-    margin-bottom: 24px;
-    letter-spacing: 3px;
-    animation: fadeInUp 0.8s ease 0.1s both;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
     text-align: center;
     line-height: 1.3;
 }
 
 .banner-subtitle {
-    font-size: 22px;
-    opacity: 0.92;
+    font-size: 20px;
+    opacity: 0.85;
     margin-bottom: 40px;
     font-weight: 400;
-    animation: fadeInUp 0.8s ease 0.2s both;
     text-align: center;
     line-height: 1.6;
 }
@@ -386,7 +380,6 @@ svg {
     display: flex;
     gap: 14px;
     flex-wrap: wrap;
-    animation: fadeInUp 0.8s ease 0.4s both;
 }
 
 /* 右侧产品图 */
@@ -407,17 +400,6 @@ svg {
     display: block;
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* ========================================
    关于我们
    ======================================== */
@@ -427,7 +409,6 @@ svg {
     overflow: hidden;
 }
 
-/* 背景图 - 只在右侧显示 */
 .about-bg {
     position: absolute;
     top: 80px;
@@ -441,22 +422,19 @@ svg {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    opacity: 0.5;
-    filter: brightness(0.9);
+    opacity: 0.35;
 }
 
-/* 白色遮罩 - 只在左侧 */
 .about-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 50%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     z-index: 1;
 }
 
-/* 内容容器置于遮罩上方 */
 .about .container {
     position: relative;
     z-index: 2;
@@ -470,14 +448,15 @@ svg {
 }
 
 .about-text p {
-    font-size: 16px;
+    font-size: 15px;
     color: var(--text-gray);
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     line-height: 1.9;
 }
 
 .about-text strong {
     color: var(--primary-color);
+    font-weight: 600;
 }
 
 .about-stats {
@@ -488,18 +467,16 @@ svg {
 
 .stat-item {
     text-align: center;
-    padding: 30px 15px;
-    background: rgba(255, 255, 255, 0.3);
-    border: 1px solid var(--primary-color);
-    border-radius: 12px;
+    padding: 32px 16px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
     transition: var(--transition);
-    backdrop-filter: blur(4px);
 }
 
 .stat-item:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow);
     border-color: var(--primary-color);
+    box-shadow: var(--shadow);
 }
 
 .stat-num {
@@ -510,15 +487,20 @@ svg {
 }
 
 .stat-unit {
-    font-size: 20px;
+    font-size: 18px;
     color: var(--secondary-color);
     font-weight: 600;
 }
 
 .stat-label {
-    font-size: 14px;
-    color: var(--text-gray);
-    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 6px;
+}
+
+/* 底色遮罩底边 */
+.about-overlay-bottom {
+    display: none;
 }
 
 /* ========================================
@@ -537,24 +519,22 @@ svg {
 .service-card {
     background: var(--bg-white);
     padding: 36px 24px;
-    border-radius: 12px;
+    border-radius: 4px;
     text-align: center;
-    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
     transition: var(--transition);
-    border: 1px solid transparent;
 }
 
 .service-card:hover {
-    transform: translateY(-8px);
     box-shadow: var(--shadow-hover);
     border-color: var(--primary-color);
 }
 
 .service-icon {
-    width: 64px;
-    height: 64px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    border-radius: 16px;
+    width: 60px;
+    height: 60px;
+    background: var(--primary-color);
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -565,14 +545,14 @@ svg {
     stroke: #fff;
 }
 
-.service-title {
-    font-size: 18px;
+.service-card h3 {
+    font-size: 17px;
     font-weight: 600;
     color: var(--text-dark);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
-.service-desc {
+.service-card p {
     font-size: 14px;
     color: var(--text-gray);
     line-height: 1.7;
@@ -592,36 +572,24 @@ svg {
 }
 
 .product-card {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    background: var(--bg-white);
     padding: 36px 24px;
-    border-radius: 12px;
+    border-radius: 4px;
     text-align: center;
-    color: #fff;
+    border: 1px solid var(--border-color);
     transition: var(--transition);
-    position: relative;
-    overflow: hidden;
-}
-
-.product-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 80px;
-    height: 80px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 0 0 0 80px;
 }
 
 .product-card:hover {
-    transform: scale(1.03);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--secondary-color);
 }
 
 .product-icon {
     width: 56px;
     height: 56px;
-    background: rgba(255,255,255,0.15);
-    border-radius: 14px;
+    background: var(--secondary-color);
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -635,12 +603,14 @@ svg {
 .product-card h3 {
     font-size: 17px;
     font-weight: 600;
+    color: var(--text-dark);
     margin-bottom: 8px;
 }
 
 .product-card p {
     font-size: 13px;
-    opacity: 0.9;
+    color: var(--text-gray);
+    line-height: 1.6;
 }
 
 /* ========================================
@@ -656,14 +626,14 @@ svg {
 }
 
 .service-image {
-    border-radius: 16px;
+    border-radius: 4px;
     overflow: hidden;
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow);
 }
 
 .service-image img {
     width: 100%;
-    height: 400px;
+    height: 380px;
     object-fit: cover;
     display: block;
 }
@@ -679,8 +649,12 @@ svg {
     margin-bottom: 16px;
 }
 
+.service-info .service-title::after {
+    display: none;
+}
+
 .service-info .service-desc {
-    font-size: 16px;
+    font-size: 15px;
     color: var(--text-gray);
     line-height: 1.8;
     margin-bottom: 24px;
@@ -696,15 +670,15 @@ svg {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 12px 20px;
+    padding: 14px 20px;
     background: var(--bg-light);
-    border-radius: 8px;
+    border-radius: 4px;
     border-left: 3px solid var(--primary-color);
 }
 
 .spec-label {
     font-size: 12px;
-    color: var(--text-gray);
+    color: var(--text-light);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -720,8 +694,8 @@ svg {
     color: var(--text-gray);
     line-height: 1.7;
     padding: 16px;
-    background: rgba(212, 168, 75, 0.08);
-    border-radius: 8px;
+    background: rgba(184, 134, 11, 0.06);
+    border-radius: 4px;
     border-left: 3px solid var(--accent-color);
 }
 
@@ -738,14 +712,14 @@ svg {
 }
 
 .product-image {
-    border-radius: 16px;
+    border-radius: 4px;
     overflow: hidden;
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow);
 }
 
 .product-image img {
     width: 100%;
-    height: 400px;
+    height: 380px;
     object-fit: cover;
     display: block;
 }
@@ -762,7 +736,7 @@ svg {
 }
 
 .product-info .product-desc {
-    font-size: 16px;
+    font-size: 15px;
     color: var(--text-gray);
     line-height: 1.8;
     margin-bottom: 24px;
@@ -796,7 +770,7 @@ svg {
 .env-news-list {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
 }
 
 .env-news-item {
@@ -805,101 +779,22 @@ svg {
     padding: 24px;
     background: var(--bg-white);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 4px;
     transition: var(--transition);
 }
 
 .env-news-item:hover {
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow);
     border-color: var(--primary-color);
-    transform: translateX(8px);
-}
-
-/* 文章详情页 */
-.detail-page {
-    padding-top: 100px;
-    padding-bottom: 80px;
-    background: var(--bg-white);
-}
-
-.detail-container {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.detail-header {
-    margin-bottom: 40px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.detail-tag {
-    display: inline-block;
-    padding: 6px 16px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 16px;
-}
-
-.detail-tag.monitoring {
-    background: rgba(30, 58, 107, 0.1);
-    color: var(--primary-color);
-}
-
-.detail-tag.permit {
-    background: rgba(45, 140, 74, 0.1);
-    color: var(--secondary-color);
-}
-
-.detail-title {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--text-dark);
-    line-height: 1.4;
-    margin-bottom: 16px;
-}
-
-.detail-meta {
-    font-size: 14px;
-    color: var(--text-light);
-}
-
-.detail-content {
-    font-size: 16px;
-    color: var(--text-gray);
-    line-height: 1.9;
-}
-
-.detail-content p {
-    margin-bottom: 20px;
-}
-
-.back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    background: var(--bg-light);
-    color: var(--text-dark);
-    border-radius: 8px;
-    font-size: 15px;
-    margin-bottom: 40px;
-    transition: var(--transition);
-    text-decoration: none;
-}
-
-.back-btn:hover {
-    background: var(--border-color);
 }
 
 .news-date {
     flex-shrink: 0;
-    width: 70px;
+    width: 68px;
     text-align: center;
     padding: 12px 8px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    border-radius: 10px;
+    background: var(--primary-color);
+    border-radius: 4px;
     color: #fff;
 }
 
@@ -913,7 +808,7 @@ svg {
 .date-month {
     display: block;
     font-size: 11px;
-    opacity: 0.9;
+    opacity: 0.85;
     margin-top: 4px;
 }
 
@@ -924,25 +819,25 @@ svg {
 .news-tag {
     display: inline-block;
     padding: 4px 12px;
-    border-radius: 4px;
+    border-radius: 2px;
     font-size: 12px;
     font-weight: 500;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .news-tag.monitoring {
-    background: rgba(30, 58, 107, 0.1);
+    background: rgba(26, 54, 93, 0.08);
     color: var(--primary-color);
 }
 
 .news-tag.permit {
-    background: rgba(45, 140, 74, 0.1);
+    background: rgba(45, 106, 79, 0.08);
     color: var(--secondary-color);
 }
 
 .news-tag.report {
-    background: rgba(212, 168, 75, 0.15);
-    color: #b8942e;
+    background: rgba(184, 134, 11, 0.1);
+    color: var(--accent-color);
 }
 
 .news-title {
@@ -977,10 +872,99 @@ svg {
 }
 
 /* ========================================
+   文章详情页
+   ======================================== */
+.detail-page {
+    padding-top: 100px;
+    padding-bottom: 80px;
+    background: var(--bg-white);
+}
+
+.detail-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.detail-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.detail-tag.monitoring {
+    background: rgba(26, 54, 93, 0.08);
+    color: var(--primary-color);
+}
+
+.detail-tag.permit {
+    background: rgba(45, 106, 79, 0.08);
+    color: var(--secondary-color);
+}
+
+.detail-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.4;
+    margin-bottom: 16px;
+}
+
+.detail-meta {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.detail-content {
+    font-size: 15px;
+    color: var(--text-gray);
+    line-height: 1.9;
+}
+
+.detail-content p {
+    margin-bottom: 20px;
+}
+
+.detail-content strong {
+    color: var(--primary-color);
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    border-radius: 4px;
+    font-size: 15px;
+    margin-bottom: 40px;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    background: var(--border-color);
+}
+
+.no-found {
+    text-align: center;
+    padding: 100px 0;
+}
+
+/* ========================================
    核心优势
    ======================================== */
 .advantages {
-    background: var(--bg-light);
+    background: var(--bg-warm);
 }
 
 .advantages-grid {
@@ -992,35 +976,34 @@ svg {
 .advantage-item {
     background: var(--bg-white);
     padding: 32px 28px;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
     transition: var(--transition);
     position: relative;
     overflow: hidden;
-    border-left: 4px solid var(--primary-color);
+    border-top: 3px solid var(--primary-color);
 }
 
 .advantage-item:hover {
-    transform: translateY(-5px);
     box-shadow: var(--shadow-hover);
-    border-left-color: var(--secondary-color);
+    border-top-color: var(--secondary-color);
 }
 
 .advantage-num {
     font-size: 42px;
     font-weight: 700;
     color: var(--primary-color);
-    opacity: 0.1;
+    opacity: 0.06;
     position: absolute;
     top: 10px;
     right: 16px;
 }
 
 .advantage-item h3 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
     color: var(--text-dark);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .advantage-item p {
@@ -1033,16 +1016,16 @@ svg {
    合作流程
    ======================================== */
 .process {
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
-    color: #fff;
+    background: var(--bg-light);
+    color: var(--text-dark);
 }
 
 .process .section-title {
-    color: #fff;
+    color: var(--text-dark);
 }
 
 .process .section-subtitle {
-    color: rgba(255,255,255,0.9);
+    color: var(--text-gray);
 }
 
 .process-steps {
@@ -1056,17 +1039,17 @@ svg {
 .process-step {
     text-align: center;
     width: 140px;
-    background: rgba(255,255,255,0.1);
+    background: var(--bg-white);
     padding: 28px 16px;
-    border-radius: 12px;
-    backdrop-filter: blur(10px);
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
 }
 
 .step-icon {
     width: 48px;
     height: 48px;
-    background: rgba(45, 140, 74, 0.3);
-    border-radius: 12px;
+    background: var(--primary-color);
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1074,7 +1057,7 @@ svg {
 }
 
 .step-icon svg {
-    stroke: var(--secondary-light);
+    stroke: #fff;
 }
 
 .step-num {
@@ -1097,17 +1080,16 @@ svg {
 
 .process-step p {
     font-size: 12px;
-    opacity: 0.8;
+    color: var(--text-gray);
 }
 
 .process-arrow {
     font-size: 20px;
-    opacity: 0.4;
-    color: #fff;
+    color: var(--text-light);
 }
 
 .process-arrow svg {
-    stroke: #fff;
+    stroke: var(--text-light);
 }
 
 /* ========================================
@@ -1122,7 +1104,7 @@ svg {
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin-bottom: 40px;
+    margin-bottom: 36px;
     flex-wrap: wrap;
 }
 
@@ -1130,13 +1112,13 @@ svg {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 28px;
-    font-size: 15px;
+    padding: 10px 24px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--text-gray);
-    background: var(--bg-light);
+    background: var(--bg-white);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 4px;
     cursor: pointer;
     transition: var(--transition);
     font-family: inherit;
@@ -1148,9 +1130,9 @@ svg {
 }
 
 .env-tab.active {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: var(--primary-color);
     color: #fff;
-    border-color: transparent;
+    border-color: var(--primary-color);
 }
 
 /* 内容区 */
@@ -1160,7 +1142,7 @@ svg {
 
 .env-content.active {
     display: block;
-    animation: fadeIn 0.4s ease;
+    animation: fadeIn 0.3s ease;
 }
 
 @keyframes fadeIn {
@@ -1174,17 +1156,17 @@ svg {
     align-items: flex-start;
     gap: 20px;
     padding: 24px;
-    background: linear-gradient(135deg, var(--bg-light), var(--bg-white));
+    background: var(--bg-light);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 4px;
     margin-bottom: 32px;
 }
 
 .env-intro-icon {
-    width: 56px;
-    height: 56px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    border-radius: 12px;
+    width: 52px;
+    height: 52px;
+    background: var(--primary-color);
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1196,7 +1178,7 @@ svg {
 }
 
 .env-intro-text h4 {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--text-dark);
     margin-bottom: 6px;
@@ -1211,9 +1193,9 @@ svg {
 /* 数据表格 */
 .env-table-wrapper {
     overflow-x: auto;
-    border-radius: 12px;
+    border-radius: 4px;
     border: 1px solid var(--border-color);
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-sm);
 }
 
 .env-table {
@@ -1230,18 +1212,10 @@ svg {
 }
 
 .env-table th {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    background: var(--primary-color);
     color: #fff;
     font-weight: 600;
     white-space: nowrap;
-}
-
-.env-table th:first-child {
-    border-radius: 11px 0 0 0;
-}
-
-.env-table th:last-child {
-    border-radius: 0 11px 0 0;
 }
 
 .env-table td {
@@ -1260,9 +1234,9 @@ svg {
 .status-pass {
     display: inline-block;
     padding: 4px 12px;
-    background: rgba(45, 140, 74, 0.1);
+    background: rgba(45, 106, 79, 0.08);
     color: var(--success-color);
-    border-radius: 4px;
+    border-radius: 2px;
     font-size: 13px;
     font-weight: 500;
 }
@@ -1277,14 +1251,13 @@ svg {
 .waste-card {
     background: var(--bg-white);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 4px;
     overflow: hidden;
     transition: var(--transition);
 }
 
 .waste-card:hover {
     box-shadow: var(--shadow-hover);
-    transform: translateY(-4px);
 }
 
 .waste-header {
@@ -1292,16 +1265,16 @@ svg {
     align-items: center;
     justify-content: space-between;
     padding: 16px 20px;
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    background: var(--primary-color);
     color: #fff;
 }
 
 .waste-code {
     font-size: 15px;
     font-weight: 700;
-    background: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.15);
     padding: 4px 12px;
-    border-radius: 4px;
+    border-radius: 2px;
 }
 
 .waste-type {
@@ -1317,7 +1290,7 @@ svg {
     justify-content: space-between;
     align-items: center;
     padding: 10px 0;
-    border-bottom: 1px dashed var(--border-color);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .waste-row:last-child {
@@ -1343,7 +1316,7 @@ svg {
 .permit-info {
     background: var(--bg-light);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 8px 0;
     margin-bottom: 24px;
 }
@@ -1381,9 +1354,9 @@ svg {
     gap: 10px;
     margin-top: 24px;
     padding: 16px 20px;
-    background: rgba(30, 58, 107, 0.05);
-    border: 1px solid rgba(30, 58, 107, 0.1);
-    border-radius: 8px;
+    background: rgba(26, 54, 93, 0.04);
+    border: 1px solid rgba(26, 54, 93, 0.1);
+    border-radius: 4px;
     font-size: 13px;
     color: var(--text-gray);
 }
@@ -1421,8 +1394,8 @@ svg {
 .info-icon {
     width: 48px;
     height: 48px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    border-radius: 12px;
+    background: var(--primary-color);
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1434,7 +1407,7 @@ svg {
 }
 
 .info-item h4 {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--text-dark);
     margin-bottom: 4px;
@@ -1448,7 +1421,7 @@ svg {
 .contact-form {
     background: var(--bg-light);
     padding: 40px;
-    border-radius: 16px;
+    border-radius: 4px;
     border: 1px solid var(--border-color);
 }
 
@@ -1472,7 +1445,7 @@ svg {
     padding: 14px 18px;
     font-size: 15px;
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--bg-white);
     transition: var(--transition);
     font-family: inherit;
@@ -1482,7 +1455,7 @@ svg {
 .contact-form textarea:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(30, 58, 107, 0.1);
+    box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.08);
 }
 
 .contact-form textarea {
@@ -1494,9 +1467,9 @@ svg {
    底部
    ======================================== */
 .footer {
-    background: linear-gradient(135deg, var(--primary-dark), #0f2240);
+    background: var(--primary-dark);
     color: #fff;
-    padding-top: 60px;
+    padding-top: 56px;
 }
 
 .footer-content {
@@ -1508,42 +1481,41 @@ svg {
 }
 
 .footer-logo-img {
-    height: 50px;
+    height: 48px;
     width: auto;
     margin-bottom: 16px;
 }
 
 .footer-brand p {
     font-size: 14px;
-    opacity: 0.8;
+    opacity: 0.7;
     line-height: 1.7;
 }
 
 .footer-links h4,
 .footer-contact h4 {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     margin-bottom: 20px;
-    color: var(--secondary-light);
+    color: #8dd4b0;
 }
 
 .footer-links a,
 .footer-links span {
     display: block;
     font-size: 14px;
-    color: rgba(255,255,255,0.7);
+    color: rgba(255,255,255,0.6);
     margin-bottom: 12px;
     transition: var(--transition);
 }
 
 .footer-links a:hover {
     color: #fff;
-    padding-left: 6px;
 }
 
 .footer-contact p {
     font-size: 14px;
-    color: rgba(255,255,255,0.7);
+    color: rgba(255,255,255,0.6);
     margin-bottom: 10px;
 }
 
@@ -1554,7 +1526,7 @@ svg {
 
 .footer-bottom p {
     font-size: 13px;
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.4);
 }
 
 /* ========================================
@@ -1565,19 +1537,19 @@ svg {
     .products-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    
+
     .advantages-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    
+
     .waste-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    
+
     .about-content {
         gap: 40px;
     }
-    
+
     .footer-content {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1587,7 +1559,7 @@ svg {
     .nav-toggle {
         display: flex;
     }
-    
+
     .nav {
         position: fixed;
         top: 70px;
@@ -1603,116 +1575,116 @@ svg {
         visibility: hidden;
         transition: var(--transition);
     }
-    
+
     .nav.active {
         transform: translateY(0);
         opacity: 1;
         visibility: visible;
     }
-    
+
     .nav-link {
         padding: 14px 0;
         border-bottom: 1px solid var(--border-color);
     }
-    
+
     .logo-sub {
         display: none;
     }
-    
+
     .banner-title {
-        font-size: 44px;
+        font-size: 36px;
     }
-    
+
     .banner-subtitle {
-        font-size: 20px;
+        font-size: 18px;
     }
-    
+
     .section {
         padding: 60px 0;
     }
-    
+
     .section-title {
-        font-size: 28px;
+        font-size: 26px;
     }
-    
+
     .about-content {
         grid-template-columns: 1fr;
     }
-    
+
     .about-stats {
         grid-template-columns: repeat(3, 1fr);
         gap: 12px;
     }
-    
+
     .stat-num {
         font-size: 32px;
     }
-    
+
     .services-grid,
     .products-grid,
     .advantages-grid,
     .waste-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .service-detail,
     .product-detail {
         grid-template-columns: 1fr;
         gap: 32px;
     }
-    
+
     .service-image img,
     .product-image img {
-        height: 280px;
+        height: 260px;
     }
-    
+
     .service-specs {
         flex-wrap: wrap;
     }
-    
+
     .process-steps {
         flex-direction: column;
         gap: 12px;
     }
-    
+
     .process-arrow {
         transform: rotate(90deg);
     }
-    
+
     .contact-content {
         grid-template-columns: 1fr;
     }
-    
+
     .form-row {
         grid-template-columns: 1fr;
     }
-    
+
     .footer-content {
         grid-template-columns: 1fr;
         gap: 30px;
         text-align: center;
     }
-    
+
     .footer-logo-img {
         margin: 0 auto 16px;
         display: block;
     }
-    
+
     .env-tabs {
         gap: 6px;
     }
-    
+
     .env-tab {
-        padding: 10px 20px;
-        font-size: 14px;
+        padding: 10px 18px;
+        font-size: 13px;
     }
-    
+
     .env-table th,
     .env-table td {
         padding: 12px 14px;
         font-size: 13px;
     }
-    
+
     .permit-label {
         width: 100px;
     }
@@ -1720,32 +1692,32 @@ svg {
 
 @media (max-width: 480px) {
     .banner-title {
-        font-size: 36px;
-        letter-spacing: 2px;
+        font-size: 28px;
+        letter-spacing: 1px;
     }
-    
+
     .banner-subtitle {
-        font-size: 18px;
+        font-size: 16px;
     }
-    
+
     .banner-btns {
         flex-direction: column;
         align-items: center;
     }
-    
+
     .btn {
         width: 100%;
         max-width: 200px;
     }
-    
+
     .about-stats {
         grid-template-columns: 1fr;
     }
-    
+
     .contact-form {
         padding: 24px;
     }
-    
+
     .env-intro {
         flex-direction: column;
         align-items: center;
@@ -1756,8 +1728,8 @@ svg {
 /* 动画效果 */
 .fade-in {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .fade-in.visible {
@@ -1772,19 +1744,19 @@ svg {
     .banner {
         height: 100vh;
     }
-    
+
     .banner-main {
         padding: 0 30px;
     }
-    
+
     .banner-title {
-        font-size: 42px;
+        font-size: 38px;
     }
-    
+
     .banner-content {
         width: 80%;
     }
-    
+
     .banner-side-img {
         width: 48%;
         height: 100%;
@@ -1796,26 +1768,26 @@ svg {
         height: auto;
         min-height: 100vh;
     }
-    
+
     .banner-main {
         padding: 60px 20px 40px;
     }
-    
+
     .banner-content {
         width: 100%;
         align-items: center;
         text-align: center;
     }
-    
+
     .banner-title {
         font-size: 26px;
         text-align: center;
     }
-    
+
     .banner-subtitle {
         text-align: center;
     }
-    
+
     .banner-side-img {
         display: none;
     }
