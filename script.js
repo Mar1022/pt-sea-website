@@ -1,6 +1,6 @@
 /**
- * 星铂再生资源 - 企业官网脚本 v3.1
- * 支持：JSON配置文件动态加载，环保公示列表由 data.json 渲染
+ * 星铂再生资源 - 企业官网脚本 v3.2
+ * 支持：JSON配置文件动态加载，环保公示列表由 data.json 渲染（按日期倒序）
  */
 
 let siteData = null;
@@ -49,7 +49,7 @@ async function loadSiteData() {
 }
 
 /**
- * 渲染环保公示列表
+ * 渲染环保公示列表（按日期倒序，最新在前）
  */
 function renderEnvNews() {
     if (!siteData || !siteData.环保公示) return;
@@ -59,7 +59,12 @@ function renderEnvNews() {
 
     newsList.innerHTML = '';
 
-    siteData.环保公示.forEach(news => {
+    // 按日期倒序（最新在前）
+    const sortedNews = [...siteData.环保公示].sort((a, b) => {
+        return String(b.日期).localeCompare(String(a.日期));
+    });
+
+    sortedNews.forEach(news => {
         const dateParts = news.日期.split('-');
         const day = dateParts[2] ? parseInt(dateParts[2], 10) : '';
         const monthYear = dateParts[0] + '-' + dateParts[1];
