@@ -80,6 +80,53 @@
             text-align: center;
             padding: 100px 0;
         }
+        .detail-images {
+            margin: 20px 0;
+        }
+        .detail-images .image-result {
+            margin-bottom: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .detail-images img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .notice-detail {
+            background: rgba(45, 140, 74, 0.08);
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px 24px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .notice-detail p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .notice-detail p:last-child {
+            margin-bottom: 0;
+        }
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .detail-table th {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px 16px;
+            text-align: left;
+        }
+        .detail-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .detail-table tr:nth-child(even) {
+            background: var(--bg-light);
+        }
     </style>
 </head>
 <body>
@@ -156,184 +203,62 @@
     </footer>
 
     <script src="script.js"></script>
-    <style>
-        .detail-images {
-            margin: 20px 0;
-        }
-        .detail-images .image-result {
-            margin-bottom: 16px;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        .detail-images img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        .notice-detail {
-            background: rgba(45, 140, 74, 0.08);
-            border-left: 4px solid var(--secondary-color);
-            padding: 20px 24px;
-            margin: 20px 0;
-            border-radius: 0 8px 8px 0;
-        }
-        .notice-detail p {
-            margin-bottom: 12px;
-            font-size: 15px;
-        }
-        .notice-detail p:last-child {
-            margin-bottom: 0;
-        }
-        .detail-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            font-size: 14px;
-        }
-        .detail-table th {
-            background: var(--primary-color);
-            color: #fff;
-            padding: 12px 16px;
-            text-align: left;
-        }
-        .detail-table td {
-            padding: 10px 16px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .detail-table tr:nth-child(even) {
-            background: var(--bg-light);
-        }
-    </style>
     <script>
-        // 文章数据
-        const articles = {
-            1: {
-                tag: 'monitoring',
-                tagName: '环境监测',
-                title: '2026年度第一季度雨水、噪声监测结果公示',
-                date: '2026-03-23',
-                content: `<p>根据排污许可证自行监测相关要求，2026年3月23日，我公司委托<strong>浙江中谱检测科技有限公司</strong>开展了雨水排放口及厂界噪声自行监测工作。</p>
-                <p><strong>一、雨水监测结果</strong></p>
-                <table class="detail-table">
-                    <thead>
-                        <tr><th>监测类别</th><th>检测项目</th><th>检测结果</th><th>标准限值</th><th>是否达标</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>雨水</td><td>悬浮物(mg/L)</td><td>23 mg/L</td><td>70 mg/L</td><td style="color:#2d8c4a;font-weight:600;">达标</td></tr>
-                        <tr><td>雨水</td><td>化学需氧量(mg/L)</td><td>28 mg/L</td><td>100 mg/L</td><td style="color:#2d8c4a;font-weight:600;">达标</td></tr>
-                    </tbody>
-                </table>
-                <p><strong>二、噪声监测结果</strong></p>
-                <table class="detail-table">
-                    <thead>
-                        <tr><th>监测类别</th><th>检测结果</th><th>标准限值</th><th>是否达标</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>生产车间噪声</td><td>63.8 dB(A)</td><td>65 dB(A)</td><td style="color:#2d8c4a;font-weight:600;">达标</td></tr>
-                    </tbody>
-                </table>
-                <p><strong>监测结论：</strong></p>
-                <p>经监测，各项污染物指标均符合《污水综合排放标准》（GB8978-1996）等国家及地方相关排放标准要求，排放浓度远低于限值标准。</p>
-                <p>公司将持续加强环保管理，确保各类污染物稳定达标排放，欢迎社会各界监督指导。</p>`
-            },
-            2: {
-                tag: 'monitoring',
-                tagName: '环境监测',
-                title: '2026年度上半年废气监测结果公示',
-                date: '2026-03-23',
-                content: `<p>根据排污许可证自行监测相关要求，2026年3月23日，我公司委托<strong>浙江中谱检测科技有限公司</strong>开展了废气污染物排放口自行监测工作。</p>
-                <p>本次监测严格按照《大气污染物综合排放标准》（GB16297-1996）及相关行业标准执行。</p>
-                <p><strong>一、固定污染源无组织废气监测结果</strong></p>
-                <table class="detail-table">
-                    <thead>
-                        <tr><th>检测项目</th><th>检测结果</th><th>标准限值</th><th>是否达标</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>总悬浮颗粒物(TSP)</td><td>239 μg/m³</td><td>1000 μg/m³</td><td style="color:#2d8c4a;font-weight:600;">达标</td></tr>
-                        <tr><td>镍(Ni)</td><td>&lt;0.00003 mg/m³</td><td>0.040 mg/m³</td><td style="color:#2d8c4a;font-weight:600;">达标</td></tr>
-                    </tbody>
-                </table>
-                <p><strong>二、固定污染源有组织废气监测结果</strong></p>
-                <table class="detail-table">
-                    <thead>
-                        <tr><th>检测项目</th><th>检测结果</th><th>标准限值</th><th>是否达标</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>颗粒物(烟尘,粉尘)</td><td>&lt;20 mg/m³</td><td>120 mg/m³</td><td style="color:#2d8c4a;font-weight:600;">达标</td></tr>
-                        <tr><td>镍(Ni)</td><td>&lt;0.00003 mg/m³</td><td>4.3 mg/m³</td><td style="color:#2d8c4a;font-weight:600;">达标</td></tr>
-                    </tbody>
-                </table>
-                <p><strong>监测结论：</strong></p>
-                <p>经监测，各项废气污染物指标均符合《大气污染物综合排放标准》（GB16297-1996）等排放标准，各项指标远低于标准限值。</p>`
-            },
-            3: {
-                tag: 'permit',
-                tagName: '公司公告',
-                title: '乐清市星铂再生资源有限公司更名通告',
-                date: '2025-11-11',
-                content: `<p>尊敬的合作伙伴、客户及各界朋友：</p>
-                <p>承蒙您长期以来的信任与支持，乐清市星铂再生资源有限公司（原名称：乐清市铂盛再生资源有限公司，统一社会信用代码：91330382MA28504A2E）得以稳步发展。为适应公司战略升级与业务拓展需要，进一步提升品牌辨识度与市场竞争力，经相关部门批准，公司正式决定变更企业名称。</p>
-                <div class="notice-detail">
-                    <p><strong>更名信息</strong></p>
-                    <p>• 原企业名称：乐清市铂盛再生资源有限公司</p>
-                    <p>• 新企业名称：乐清市星铂再生资源有限公司</p>
-                    <p>• 更名生效日期：2025年11月11日</p>
-                </div>
-                <p><strong>特别说明：</strong></p>
-                <p>1. 公司注册地址、法定代表人、经营范围、联系方式等信息保持不变。</p>
-                <p>2. 公司银行账户信息将在银行完成变更手续后另行通知。</p>
-                <p>3. 更名后，原以"乐清市铂盛再生资源有限公司"名义签订的各项合同、协议继续有效。</p>
-                <p>衷心感谢各位合作伙伴和社会各界一直以来的信任与支持！公司将继续秉持"诚信为本、价格合理、优质服务"的经营理念，为客户提供更优质的服务。</p>
-                <p style="text-align:right;margin-top:30px;">乐清市星铂再生资源有限公司<br>2025年11月11日</p>`
-            },
-            4: {
-                tag: 'monitoring',
-                tagName: '环境监测',
-                title: '2025年度第四季度雨水噪音监测结果公示',
-                date: '2025-10-28',
-                content: `<p>根据排污许可证自行监测相关要求，2025年10月28日，我公司委托<strong>浙江中谱检测科技有限公司</strong>开展了废水、噪音污染物排放口自行监测工作。</p>
-                <p>本次监测严格按照《污水综合排放标准》（GB8978-1996）、《大气污染物综合排放标准》（GB16297-1996）等排放标准执行。</p>
-                <p><strong>监测项目包括：</strong></p>
-                <p>• 废水排放：pH值、化学需氧量、氨氮、总磷、悬浮物等</p>
-                <p>• 噪音：厂界四周噪音监测</p>
-                <p><strong>监测结论：</strong></p>
-                <p>经监测，各项污染物指标均符合国家及地方相关排放标准要求。</p>
-                <p>公司始终坚持绿色发展理念，认真落实环境保护主体责任，确保各类污染物稳定达标排放。</p>`
-            }
-        };
-
-        // 获取URL参数
+        // 从 data.json 读取公告数据，按 ?id= 渲染详情
         function getQueryParam(name) {
             const params = new URLSearchParams(window.location.search);
             return params.get(name);
         }
 
-        // 渲染详情页
-        function renderDetail() {
+        function renderTable(table) {
+            const thead = '<tr>' + table.表头.map(h => `<th>${h}</th>`).join('') + '</tr>';
+            const tbody = table.数据.map(row =>
+                '<tr>' + row.map((cell, i) => {
+                    const isLast = i === row.length - 1;
+                    const isPass = isLast && cell === '达标';
+                    return `<td${isPass ? ' style="color:#2d8c4a;font-weight:600;"' : ''}>${cell}</td>`;
+                }).join('') + '</tr>'
+            ).join('');
+            return `<table class="detail-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+        }
+
+        async function renderDetail() {
             const id = getQueryParam('id');
             const content = document.getElementById('detailContent');
-            
-            if (!id || !articles[id]) {
-                content.innerHTML = '<div class="no-found"><h3>文章不存在</h3><a href="environment.html" class="back-btn" style="margin-top:20px;">返回列表</a></div>';
-                return;
-            }
 
-            const article = articles[id];
-            document.title = article.title + ' - 乐清市星铂再生资源有限公司';
-            
-            content.innerHTML = `
-                <div class="detail-header">
-                    <span class="detail-tag ${article.tag}">${article.tagName}</span>
-                    <h1 class="detail-title">${article.title}</h1>
-                    <div class="detail-meta">
-                        <span>发布日期：${article.date}</span>
+            try {
+                const res = await fetch('data.json');
+                const data = await res.json();
+                const list = data.环保公示 || [];
+                const article = list.find(a => String(a.id) === String(id));
+
+                if (!article) {
+                    content.innerHTML = '<div class="no-found"><h3>文章不存在</h3><a href="environment.html" class="back-btn" style="margin-top:20px;">返回列表</a></div>';
+                    return;
+                }
+
+                document.title = article.标题 + ' - 乐清市星铂再生资源有限公司';
+
+                let body = article.内容 || '';
+                if (article.表格 && article.表格.length) {
+                    body += article.表格.map(renderTable).join('');
+                }
+
+                content.innerHTML = `
+                    <div class="detail-header">
+                        <span class="detail-tag ${article.类型}">${article.类型名称}</span>
+                        <h1 class="detail-title">${article.标题}</h1>
+                        <div class="detail-meta">
+                            <span>发布日期：${article.日期}</span>
+                        </div>
                     </div>
-                </div>
-                <div class="detail-content">
-                    ${article.content}
-                </div>
-            `;
+                    <div class="detail-content">
+                        ${body}
+                    </div>
+                `;
+            } catch (e) {
+                content.innerHTML = '<div class="no-found"><h3>加载失败</h3></div>';
+            }
         }
 
         renderDetail();

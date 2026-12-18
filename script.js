@@ -1,6 +1,6 @@
 /**
- * 星铂再生资源 - 企业官网脚本 v3.0
- * 支持：JSON配置文件动态加载
+ * 星铂再生资源 - 企业官网脚本 v3.1
+ * 支持：JSON配置文件动态加载，环保公示列表由 data.json 渲染
  */
 
 let siteData = null;
@@ -53,21 +53,19 @@ async function loadSiteData() {
  */
 function renderEnvNews() {
     if (!siteData || !siteData.环保公示) return;
-    
+
     const newsList = document.getElementById('envNewsList');
     if (!newsList) return;
-    
-    // 清空现有内容
+
     newsList.innerHTML = '';
-    
-    // 生成新的环保公示列表
+
     siteData.环保公示.forEach(news => {
-        const date = new Date(news.日期);
-        const day = date.getDate();
-        const monthYear = date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit' }).replace('/', '-');
-        
+        const dateParts = news.日期.split('-');
+        const day = dateParts[2] ? parseInt(dateParts[2], 10) : '';
+        const monthYear = dateParts[0] + '-' + dateParts[1];
+
         const newsHTML = `
-            <div class="env-news-item" data-category="${news.类型}">
+            <a href="env-detail.html?id=${news.id}" class="env-news-item" data-category="${news.类型}">
                 <div class="news-date">
                     <span class="date-day">${day}</span>
                     <span class="date-month">${monthYear}</span>
@@ -75,13 +73,13 @@ function renderEnvNews() {
                 <div class="news-content">
                     <span class="news-tag ${news.类型}">${news.类型名称}</span>
                     <h4 class="news-title">${news.标题}</h4>
-                    <p class="news-desc">${news.内容}</p>
+                    <p class="news-desc">${news.摘要}</p>
                 </div>
-            </div>
+            </a>
         `;
         newsList.insertAdjacentHTML('beforeend', newsHTML);
     });
-    
+
     // 重新绑定标签切换事件
     initEnvTabs();
 }
@@ -112,6 +110,8 @@ function initNavigation() {
     const navToggle = document.getElementById('navToggle');
     const nav = document.getElementById('nav');
     const navLinks = document.querySelectorAll('.nav-link');
+    
+    if (!navToggle || !nav) return;
     
     // 移动端菜单切换
     navToggle.addEventListener('click', function() {
@@ -157,6 +157,8 @@ function initNavigation() {
 function initCounterAnimation() {
     const counters = document.querySelectorAll('.stat-num');
     
+    if (!counters.length) return;
+    
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -192,6 +194,8 @@ function initCounterAnimation() {
  */
 function initScrollAnimation() {
     const fadeElements = document.querySelectorAll('.service-card, .product-card, .advantage-item, .info-item');
+    
+    if (!fadeElements.length) return;
     
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry, index) => {
@@ -260,7 +264,7 @@ function initEnvTabs() {
     const tabs = document.querySelectorAll('.env-tab');
     const newsList = document.getElementById('envNewsList');
     
-    if (!newsList) return;
+    if (!newsList || !tabs.length) return;
     
     const newsItems = newsList.querySelectorAll('.env-news-item');
     
