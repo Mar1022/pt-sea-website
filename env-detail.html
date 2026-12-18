@@ -210,17 +210,19 @@
             return params.get(name);
         }
 
-        function renderTable(table) {
-            const thead = '<tr>' + table.表头.map(h => `<th>${h}</th>`).join('') + '</tr>';
-            const tbody = table.数据.map(row =>
-                '<tr>' + row.map((cell, i) => {
-                    const isLast = i === row.length - 1;
-                    const isPass = isLast && cell === '达标';
-                    return `<td${isPass ? ' style="color:#2d8c4a;font-weight:600;"' : ''}>${cell}</td>`;
-                }).join('') + '</tr>'
-            ).join('');
-            return `<table class="detail-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
-        }
+       function renderTable(table) {
+    const thead = '<tr>' + table.表头.map(h => `<th>${h}</th>`).join('') + '</tr>';
+    const tbody = table.数据.map(row =>
+        '<tr>' + row.map((cell, i) => {
+            const isLast = i === row.length - 1;
+            let style = '';
+            if (isLast && cell === '达标') style = ' style="color:#2d8c4a;font-weight:600;"';
+            if (isLast && cell === '不达标') style = ' style="color:#c0392b;font-weight:600;"';
+            return `<td${style}>${cell}</td>`;
+        }).join('') + '</tr>'
+    ).join('');
+    return `<table class="detail-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+}
 
         async function renderDetail() {
             const id = getQueryParam('id');
